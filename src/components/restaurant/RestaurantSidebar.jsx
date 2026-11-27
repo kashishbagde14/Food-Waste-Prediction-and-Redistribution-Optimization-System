@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  Leaf,
   LayoutDashboard,
   PlusCircle,
   Package,
@@ -15,6 +14,7 @@ import {
   ExternalLink,
   ShieldCheck
 } from 'lucide-react';
+import FeedForwardLogo from '../FeedForwardLogo';
 
 export default function RestaurantSidebar({
   activeTab,
@@ -44,17 +44,11 @@ export default function RestaurantSidebar({
     >
       {/* Top Branding */}
       <div className="sidebar-brand-header">
-        <div className="sidebar-logo-lockup" onClick={() => onSelectTab('overview')} role="button" tabIndex={0}>
-          <div className="brand-leaf-icon">
-            <Leaf size={20} />
-          </div>
-          {!isCollapsed && (
-            <div className="brand-text-block">
-              <span className="brand-main-title">
-                Feed<span>Forward</span>
-              </span>
-              <span className="brand-role-subtitle">Restaurant Partner</span>
-            </div>
+        <div className="sidebar-logo-lockup" onClick={() => onSelectTab('overview')} role="button" tabIndex={0} style={{ cursor: 'pointer' }}>
+          {isCollapsed ? (
+            <FeedForwardLogo variant="icon" size={26} light={true} />
+          ) : (
+            <FeedForwardLogo variant="full" size={28} light={true} />
           )}
         </div>
 

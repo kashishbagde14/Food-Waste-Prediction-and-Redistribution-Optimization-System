@@ -12,9 +12,9 @@ import {
   ChevronRight,
   ExternalLink,
   LogOut,
-  Leaf,
   ShieldCheck
 } from 'lucide-react';
+import FeedForwardLogo from '../FeedForwardLogo';
 
 export default function NgoSidebar({
   activeTab,
@@ -86,15 +86,11 @@ export default function NgoSidebar({
     >
       {/* BRAND & COLLAPSE TOGGLE */}
       <div className="sidebar-brand-header">
-        <div className="brand-logo-container" onClick={() => onSelectTab('overview')}>
-          <div className="brand-icon-wrapper">
-            <Leaf size={18} />
-          </div>
-          {!isCollapsed && (
-            <div className="brand-text-block">
-              <span className="brand-title">Feed<span>Forward</span></span>
-              <span className="brand-role-tag">NGO RELIEF PARTNER</span>
-            </div>
+        <div className="brand-logo-container" onClick={() => onSelectTab('overview')} style={{ cursor: 'pointer' }}>
+          {isCollapsed ? (
+            <FeedForwardLogo variant="icon" size={26} light={true} />
+          ) : (
+            <FeedForwardLogo variant="full" size={28} light={true} />
           )}
         </div>
 

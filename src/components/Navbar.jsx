@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Leaf, Menu, X, ArrowUpRight, LogIn, LayoutDashboard, LogOut } from 'lucide-react';
+import { Menu, X, ArrowUpRight, LogIn, LayoutDashboard, LogOut } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import ThemeToggle from './ThemeToggle';
+import FeedForwardLogo from './FeedForwardLogo';
 
 export default function Navbar({ onNavigate }) {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -45,19 +46,15 @@ export default function Navbar({ onNavigate }) {
   return (
     <header className={`navbar-header ${isScrolled ? 'is-scrolled' : ''}`}>
       <div className="navbar-container">
-        {/* LEFT: FeedForward Logo with integrated leaf */}
+        {/* LEFT: FeedForward New Brand Identity Logo */}
         <a
           href="#home"
           className="brand-logo"
           onClick={(e) => handleLinkClick(e, '#home')}
           aria-label="FeedForward Home"
+          style={{ textDecoration: 'none' }}
         >
-          <div className="logo-icon-wrapper">
-            <Leaf className="logo-leaf-icon" size={20} />
-          </div>
-          <span className="brand-name">
-            Feed<span className="brand-accent">Forward</span>
-          </span>
+          <FeedForwardLogo variant="full" size={32} />
         </a>
 
         {/* CENTRE: Nav Links */}

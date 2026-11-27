@@ -1,11 +1,11 @@
 import React from 'react';
 import {
-  Leaf,
   Mail,
   Phone,
   MapPin,
   ArrowUp,
 } from 'lucide-react';
+import FeedForwardLogo from './FeedForwardLogo';
 
 const CURRENT_YEAR = 2026;
 
@@ -29,13 +29,8 @@ export default function Footer({ onOpenModal }) {
         <div className="footer-grid">
           {/* Brand & Mission Statement Column */}
           <div className="footer-col-brand">
-            <a href="#home" className="footer-brand-logo" onClick={scrollToTop}>
-              <div className="footer-logo-icon">
-                <Leaf size={20} />
-              </div>
-              <span className="footer-brand-name">
-                Feed<span>Forward</span>
-              </span>
+            <a href="#home" className="footer-brand-logo" onClick={scrollToTop} style={{ textDecoration: 'none' }}>
+              <FeedForwardLogo variant="full" size={36} light={true} />
             </a>
 
             <p className="footer-mission-statement">
