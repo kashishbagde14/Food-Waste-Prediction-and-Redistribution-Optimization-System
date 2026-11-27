@@ -1,0 +1,1098 @@
+/* ==============================================================================
+   FEEDFORWARD NGO CLAIMED DELIVERIES (OPERATIONAL LOGISTICS MANAGEMENT)
+   ============================================================================== */
+
+.ngo-claimed-deliveries-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+/* 1. OPERATIONAL HEADER BANNER */
+.deliv-header-card {
+  background: #FFFFFF;
+  border-radius: 20px;
+  padding: 24px 28px;
+  border: 1.5px solid rgba(23, 76, 60, 0.12);
+  box-shadow: 0 8px 24px rgba(16, 59, 48, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.deliv-header-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.deliv-title-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #174C3C;
+  background: rgba(23, 76, 60, 0.08);
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+
+.deliv-main-heading {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #174C3C;
+  margin: 0 0 6px 0;
+  letter-spacing: -0.01em;
+}
+
+.deliv-sub-heading {
+  font-size: 0.88rem;
+  color: #556B5D;
+  margin: 0;
+  max-width: 780px;
+  line-height: 1.5;
+}
+
+.deliv-live-sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(168, 197, 160, 0.25);
+  border: 1px solid rgba(168, 197, 160, 0.5);
+  font-size: 0.8rem;
+  color: #103B30;
+  font-weight: 600;
+}
+
+.live-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2E7D32;
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.25);
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(46, 125, 50, 0.5); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(46, 125, 50, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(46, 125, 50, 0); }
+}
+
+/* 6-Stat Operational Strip */
+.deliv-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.deliv-stat-card {
+  background: #FAF9F2;
+  border-radius: 14px;
+  border: 1px solid rgba(23, 76, 60, 0.1);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: transform 0.2s ease;
+}
+
+.deliv-stat-card:hover {
+  transform: translateY(-2px);
+}
+
+.deliv-stat-icon-wrap {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.deliv-stat-icon-wrap.active { background: rgba(23, 76, 60, 0.1); color: #174C3C; }
+.deliv-stat-icon-wrap.awaiting { background: rgba(244, 217, 139, 0.35); color: #92400E; }
+.deliv-stat-icon-wrap.scheduled { background: rgba(59, 130, 246, 0.12); color: #2563EB; }
+.deliv-stat-icon-wrap.dispatched { background: rgba(168, 197, 160, 0.35); color: #103B30; }
+.deliv-stat-icon-wrap.transit { background: rgba(46, 125, 50, 0.14); color: #2E7D32; }
+.deliv-stat-icon-wrap.delivered { background: rgba(46, 125, 50, 0.18); color: #15803D; }
+
+.deliv-stat-num {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #174C3C;
+  line-height: 1;
+  display: block;
+}
+
+.deliv-stat-lbl {
+  font-size: 0.72rem;
+  color: #556B5D;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+/* 2. OPERATIONAL STATUS FILTER TABS */
+.deliv-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.deliv-status-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-deliv-tab {
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(23, 76, 60, 0.15);
+  background: #FFFFFF;
+  color: #2C3E35;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-deliv-tab.active {
+  background: #174C3C;
+  color: #FFFFFF;
+  border-color: #174C3C;
+  box-shadow: 0 4px 12px rgba(23, 76, 60, 0.2);
+}
+
+.deliv-tab-count {
+  font-size: 0.72rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(23, 76, 60, 0.1);
+  color: #174C3C;
+}
+
+.btn-deliv-tab.active .deliv-tab-count {
+  background: #F4D98B;
+  color: #103B30;
+}
+
+/* 3. ACTIVE DELIVERIES LOGISTICS CARDS STACK */
+.deliv-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.active-deliv-card {
+  background: #FFFFFF;
+  border-radius: 20px;
+  border: 1.5px solid rgba(23, 76, 60, 0.14);
+  box-shadow: 0 8px 24px rgba(16, 59, 48, 0.05);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.active-deliv-card:hover {
+  box-shadow: 0 12px 32px rgba(16, 59, 48, 0.09);
+}
+
+/* Top Row: Donor info & Status pill */
+.deliv-card-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.deliv-donor-info-col {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.deliv-restaurant-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(23, 76, 60, 0.08);
+  border: 1px solid rgba(23, 76, 60, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #174C3C;
+  flex-shrink: 0;
+}
+
+.deliv-donor-text h3 {
+  margin: 0 0 3px 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #174C3C;
+}
+
+.deliv-loc-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: #556B5D;
+}
+
+.deliv-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.deliv-status-pill.status-delivered {
+  background: #ECFDF5;
+  color: #047857;
+  border: 1px solid #A7F3D0;
+}
+
+.deliv-status-pill.status-in_transit {
+  background: #ECFDF5;
+  color: #065F46;
+  border: 1px solid #A7F3D0;
+}
+
+.deliv-status-pill.status-courier_dispatched {
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #FDE68A;
+}
+
+.deliv-status-pill.status-courier_assigned {
+  background: #F0FDF4;
+  color: #166534;
+  border: 1px solid #BBF7D0;
+}
+
+.deliv-status-pill.status-pickup_scheduled {
+  background: #EFF6FF;
+  color: #1E40AF;
+  border: 1px solid #BFDBFE;
+}
+
+.deliv-status-pill.status-confirmed {
+  background: #F0F9FF;
+  color: #0369A1;
+  border: 1px solid #BAE6FD;
+}
+
+.deliv-status-pill.status-awaiting {
+  background: #FFF7ED;
+  color: #C2410C;
+  border: 1px solid #FED7AA;
+}
+
+.deliv-status-pill.status-cancelled {
+  background: #FEF2F2;
+  color: #B91C1C;
+  border: 1px solid #FECACA;
+}
+
+/* Workflow Strip */
+.deliv-workflow-strip {
+  background: #FAF9F2;
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid rgba(23, 76, 60, 0.08);
+  overflow-x: auto;
+}
+
+.workflow-step-node {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 100px;
+}
+
+.node-icon-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #E5E7EB;
+  color: #4B5563;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.workflow-step-node.active .node-icon-circle {
+  background: #174C3C;
+  color: #FAF9F2;
+  box-shadow: 0 0 0 3px rgba(23, 76, 60, 0.2);
+}
+
+.workflow-step-node.complete .node-icon-circle {
+  background: #2E7D32;
+  color: #FFFFFF;
+}
+
+.step-label-text {
+  font-size: 0.78rem;
+  color: #6B7280;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.workflow-step-node.active .step-label-text {
+  color: #174C3C;
+  font-weight: 700;
+}
+
+.workflow-step-node.complete .step-label-text {
+  color: #2E7D32;
+}
+
+.step-connector-line {
+  flex: 1;
+  height: 2px;
+  background: #E5E7EB;
+  min-width: 20px;
+  margin: 0 4px;
+}
+
+.step-connector-line.complete {
+  background: #2E7D32;
+}
+
+/* Middle Grid: Food Details & Courier Telemetry */
+.deliv-card-middle-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 768px) {
+  .deliv-card-middle-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.deliv-food-box {
+  background: #FAF9F2;
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid rgba(23, 76, 60, 0.08);
+}
+
+.deliv-food-img {
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.deliv-food-text {
+  flex: 1;
+}
+
+.deliv-food-text h4 {
+  margin: 0 0 6px 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #174C3C;
+}
+
+.deliv-food-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.deliv-meta-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.deliv-meta-tag.category {
+  background: rgba(23, 76, 60, 0.08);
+  color: #174C3C;
+}
+
+.deliv-meta-tag.portions {
+  background: rgba(244, 217, 139, 0.3);
+  color: #92400E;
+}
+
+.deliv-timestamps-row {
+  display: flex;
+  gap: 14px;
+  font-size: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.deliv-time-item {
+  display: flex;
+  gap: 4px;
+}
+
+.deliv-time-item .time-lbl {
+  color: #6B7280;
+}
+
+.deliv-time-item .time-val {
+  color: #174C3C;
+  font-weight: 600;
+}
+
+/* Courier Box */
+.deliv-courier-box {
+  background: rgba(168, 197, 160, 0.16);
+  border-radius: 14px;
+  padding: 14px;
+  border: 1px solid rgba(168, 197, 160, 0.35);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.deliv-courier-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.courier-bike-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #174C3C;
+  color: #FAF9F2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.courier-text-col {
+  flex: 1;
+}
+
+.courier-title-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.courier-title-line strong {
+  font-size: 0.9rem;
+  color: #174C3C;
+}
+
+.courier-rating-tag {
+  font-size: 0.72rem;
+  background: #F4D98B;
+  color: #103B30;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.courier-text-col small {
+  display: block;
+  font-size: 0.76rem;
+  color: #556B5D;
+  margin: 1px 0 3px 0;
+}
+
+.courier-temp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  color: #174C3C;
+  background: rgba(23, 76, 60, 0.08);
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.btn-call-courier {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  background: #174C3C;
+  color: #FAF9F2;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-call-courier:hover {
+  background: #103B30;
+  transform: translateY(-1px);
+}
+
+/* Unassigned Courier Card */
+.courier-unassigned-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px;
+}
+
+.unassigned-icon-wrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(244, 217, 139, 0.35);
+  color: #92400E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.btn-assign-courier-quick {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: #174C3C;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Actions Row */
+.deliv-card-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(23, 76, 60, 0.1);
+  flex-wrap: wrap;
+}
+
+.deliv-actions-left,
+.deliv-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-deliv-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  text-decoration: none;
+}
+
+.btn-deliv-action.view-details {
+  background: rgba(23, 76, 60, 0.08);
+  color: #174C3C;
+  border: 1px solid rgba(23, 76, 60, 0.15);
+}
+
+.btn-deliv-action.view-details:hover {
+  background: rgba(23, 76, 60, 0.14);
+}
+
+.btn-deliv-action.track {
+  background: rgba(168, 197, 160, 0.25);
+  color: #103B30;
+  border: 1px solid rgba(168, 197, 160, 0.5);
+}
+
+.btn-deliv-action.track:hover {
+  background: #174C3C;
+  color: #FFFFFF;
+}
+
+.btn-deliv-action.map-view {
+  background: rgba(59, 130, 246, 0.08);
+  color: #1E40AF;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.btn-deliv-action.contact-donor {
+  background: rgba(244, 217, 139, 0.25);
+  color: #854D0E;
+  border: 1px solid rgba(244, 217, 139, 0.5);
+}
+
+.btn-deliv-action.schedule-action {
+  background: #2563EB;
+  color: #FFFFFF;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+}
+
+.btn-deliv-action.schedule-action:hover {
+  background: #1D4ED8;
+}
+
+.btn-deliv-action.assign-action {
+  background: #0D9488;
+  color: #FFFFFF;
+  box-shadow: 0 4px 10px rgba(13, 148, 136, 0.25);
+}
+
+.btn-deliv-action.confirm-received {
+  background: #174C3C;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(23, 76, 60, 0.25);
+}
+
+.btn-deliv-action.confirm-received:hover {
+  background: #103B30;
+  transform: translateY(-1px);
+}
+
+.btn-deliv-action.cancel-claim {
+  background: rgba(239, 68, 68, 0.08);
+  color: #DC2626;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.btn-deliv-action.cancel-claim:hover {
+  background: rgba(239, 68, 68, 0.16);
+}
+
+/* ==============================================================================
+   4. MODALS (DETAILS, TRACKING, SCHEDULING, ASSIGNMENT, CONFIRMATION)
+   ============================================================================== */
+.details-modal-window {
+  max-width: 680px;
+}
+
+.details-header-banner {
+  background: #FAF9F2;
+  border-radius: 14px;
+  padding: 16px 18px;
+  border: 1px solid rgba(23, 76, 60, 0.12);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.details-batch-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #174C3C;
+  background: rgba(23, 76, 60, 0.08);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.details-grid-overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.details-info-card {
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 14px;
+  border: 1px solid rgba(23, 76, 60, 0.1);
+}
+
+.details-info-card h5 {
+  margin: 0 0 6px 0;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  color: #556B5D;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.details-info-card p {
+  margin: 0 0 4px 0;
+  font-size: 0.86rem;
+  color: #174C3C;
+}
+
+.details-info-card .sub-text {
+  font-size: 0.78rem;
+  color: #6B7280;
+}
+
+.details-info-card .phone-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: #2563EB;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.badge-hygiene {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #047857;
+  background: #ECFDF5;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-top: 4px;
+}
+
+/* 10-Step Timeline in Details Modal */
+.details-timeline-section {
+  margin-top: 20px;
+}
+
+.timeline-title {
+  margin: 0 0 12px 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #174C3C;
+}
+
+.timeline-steps-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.timeline-step-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  position: relative;
+}
+
+.timeline-marker {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.timeline-step-row.done .timeline-marker {
+  background: #2E7D32;
+  color: #FFFFFF;
+}
+
+.timeline-step-row.current .timeline-marker {
+  background: #174C3C;
+  color: #FAF9F2;
+  box-shadow: 0 0 0 3px rgba(23, 76, 60, 0.2);
+}
+
+.timeline-step-row.pending .timeline-marker {
+  background: #E5E7EB;
+  color: #9CA3AF;
+}
+
+.timeline-content {
+  flex: 1;
+  background: #FAF9F2;
+  border-radius: 10px;
+  padding: 8px 12px;
+  border: 1px solid rgba(23, 76, 60, 0.08);
+}
+
+.timeline-header-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.timeline-header-line strong {
+  font-size: 0.84rem;
+  color: #174C3C;
+}
+
+.timeline-status-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.timeline-step-row.done .timeline-status-tag {
+  background: #DCFCE7;
+  color: #15803D;
+}
+
+.timeline-step-row.current .timeline-status-tag {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.timeline-step-row.pending .timeline-status-tag {
+  background: #F3F4F6;
+  color: #9CA3AF;
+}
+
+.timeline-desc {
+  margin: 3px 0 0 0;
+  font-size: 0.78rem;
+  color: #556B5D;
+}
+
+/* Tracking Modal Styles */
+.tracking-modal-window {
+  max-width: 620px;
+}
+
+.tracking-modal-mascot-box {
+  background: linear-gradient(135deg, #103B30 0%, #174C3C 100%);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  position: relative;
+  overflow: hidden;
+}
+
+.tracking-radar-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(244, 217, 139, 0.2);
+  color: #F4D98B;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.scooter-svg-animated {
+  animation: scooterRiding 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes scooterRiding {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-2px) rotate(-1deg); }
+  100% { transform: translateY(1px) rotate(1deg); }
+}
+
+.tracking-route-strip {
+  background: #FAF9F2;
+  border-radius: 12px;
+  padding: 14px 16px;
+  border: 1px solid rgba(23, 76, 60, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.route-stop-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stop-bullet {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.stop-bullet.origin { background: #174C3C; color: #FFFFFF; }
+.stop-bullet.dest { background: #2E7D32; color: #FFFFFF; }
+
+.route-line-connector {
+  width: 2px;
+  height: 16px;
+  background: rgba(23, 76, 60, 0.2);
+  margin-left: 11px;
+}
+
+/* Telemetry Sensor Cards */
+.telemetry-sensor-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.telemetry-sensor-card {
+  background: #FAF9F2;
+  border-radius: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(23, 76, 60, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #174C3C;
+}
+
+.sens-val {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #174C3C;
+  display: block;
+  line-height: 1;
+}
+
+.sens-lbl {
+  font-size: 0.68rem;
+  color: #6B7280;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* Feedback / Notification Banner */
+.ngo-feedback-banner {
+  padding: 12px 16px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: fadeIn 0.3s ease;
+}
+
+.ngo-feedback-banner.success {
+  background: #ECFDF5;
+  color: #065F46;
+  border: 1.5px solid #A7F3D0;
+}
+
+.ngo-feedback-banner.error {
+  background: #FEF2F2;
+  color: #991B1B;
+  border: 1.5px solid #FECACA;
+}
+
+.ngo-feedback-banner.info {
+  background: #EFF6FF;
+  color: #1E40AF;
+  border: 1.5px solid #BFDBFE;
+}
+
+.feedback-close {
+  margin-left: auto;
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  color: inherit;
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* Dark Theme Overrides */
+[data-theme="dark"] .deliv-header-card,
+[data-theme="dark"] .active-deliv-card,
+[data-theme="dark"] .details-info-card {
+  background: #112821;
+  border-color: rgba(168, 197, 160, 0.16);
+  color: #FAF9F2;
+}
+
+[data-theme="dark"] .deliv-main-heading,
+[data-theme="dark"] .deliv-donor-text h3,
+[data-theme="dark"] .deliv-food-text h4,
+[data-theme="dark"] .deliv-stat-num,
+[data-theme="dark"] .timeline-header-line strong,
+[data-theme="dark"] .sens-val {
+  color: #FAF9F2;
+}
+
+[data-theme="dark"] .deliv-stat-card,
+[data-theme="dark"] .deliv-workflow-strip,
+[data-theme="dark"] .deliv-food-box,
+[data-theme="dark"] .btn-deliv-tab,
+[data-theme="dark"] .tracking-route-strip,
+[data-theme="dark"] .details-header-banner,
+[data-theme="dark"] .timeline-content,
+[data-theme="dark"] .telemetry-sensor-card {
+  background: #0c1f19;
+  border-color: rgba(168, 197, 160, 0.18);
+  color: #FAF9F2;
+}
+
+[data-theme="dark"] .deliv-courier-box {
+  background: rgba(168, 197, 160, 0.1);
+  border-color: rgba(168, 197, 160, 0.2);
+}
+
+[data-theme="dark"] .deliv-card-actions-row {
+  border-color: rgba(168, 197, 160, 0.12);
+}
